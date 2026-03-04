@@ -1,0 +1,72 @@
+<div class="drawer lg:drawer-open min-h-screen">
+  <input id="sidebar-toggle" type="checkbox" class="drawer-toggle" />
+
+  <div class="drawer-content flex flex-col">
+    <!-- Mobile navbar -->
+    <div class="navbar bg-base-200/50 backdrop-blur-sm lg:hidden sticky top-0 z-40">
+      <div class="flex-none">
+        <label for="sidebar-toggle" class="btn btn-square btn-ghost">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-5 h-5 stroke-current">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </label>
+      </div>
+      <div class="flex-1">
+        <.link navigate={~p"/"} class="text-lg font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          SVG Animations
+        </.link>
+      </div>
+      <div class="flex-none gap-2">
+        <div class="badge badge-ghost gap-1">
+          <span class="inline-block w-2 h-2 rounded-full bg-success animate-pulse"></span>
+          {@viewer_count}
+        </div>
+        <.theme_toggle />
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <main class="flex-1 p-4 md:p-8">
+      {render_slot(@inner_block)}
+    </main>
+
+    <.flash_group flash={@flash} />
+  </div>
+
+  <!-- Sidebar -->
+  <div class="drawer-side z-50">
+    <label for="sidebar-toggle" aria-label="close sidebar" class="drawer-overlay"></label>
+    <aside class="bg-base-200 min-h-full w-72 p-4 flex flex-col">
+      <div class="mb-6">
+        <.link navigate={~p"/"} class="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+          SVG Animations
+        </.link>
+        <p class="text-xs text-base-content/60 mt-1">Phoenix LiveView Showcase</p>
+      </div>
+
+      <nav class="flex-1 space-y-1">
+        <.nav_link href={~p"/"} icon="hero-squares-2x2" label="Gallery" />
+        <div class="divider text-xs text-base-content/40 my-2">Client-Side</div>
+        <.nav_link href={~p"/breathing-geometry"} icon="hero-sparkles" label="Breathing Geometry" />
+        <.nav_link href={~p"/morph-gallery"} icon="hero-arrow-path-rounded-square" label="SVG Morphing" />
+        <.nav_link href={~p"/particle-constellation"} icon="hero-star" label="Particles" />
+        <.nav_link href={~p"/flow-field"} icon="hero-beaker" label="Flow Field" />
+        <.nav_link href={~p"/physics-playground"} icon="hero-cube-transparent" label="Physics" />
+        <.nav_link href={~p"/audio-reactive"} icon="hero-musical-note" label="Audio Reactive" />
+        <div class="divider text-xs text-base-content/40 my-2">Collaborative</div>
+        <.nav_link href={~p"/collaborative-garden"} icon="hero-cursor-arrow-ripple" label="Cursor Garden" />
+        <.nav_link href={~p"/shared-world"} icon="hero-globe-alt" label="Shared World" />
+      </nav>
+
+      <div class="mt-auto pt-4 border-t border-base-300">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-sm text-base-content/60">
+            <span class="inline-block w-2 h-2 rounded-full bg-success animate-pulse"></span>
+            <span>{@viewer_count} viewer{if @viewer_count != 1, do: "s"}</span>
+          </div>
+          <.theme_toggle />
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

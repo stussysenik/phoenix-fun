@@ -1,0 +1,15 @@
+## BEAM VM args tuned for 10k+ concurrent connections
+
+## Increase max process limit (default 262144)
++P 1000000
+
+## Short scheduler busy wait for low-latency messaging
++sbwt very_short
++sbwtdcpu very_short
++sbwtdio very_short
+
+## Enable dirty schedulers for IO-heavy work
++SDio 10
+
+## Use all available cores
+-smp auto
