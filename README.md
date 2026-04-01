@@ -1,5 +1,8 @@
 # PhoenixFun
 
+![Demo](demo.gif)
+
+
 - edit: this is just an elixir/phoenix fun application
 
 To start your Phoenix server:
